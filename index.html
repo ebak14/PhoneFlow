@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhoneFlow — Магазин телефонов</title>
+  <link rel="stylesheet" href="index2.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo"> Phone<span>Flow</span></div>
+      <nav class="main-nav">
+        <a href="#home" class="active">Главная</a>
+        <a href="#phones">Телефоны</a>
+        <a href="#accessories">Комплектующие</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-ghost" id="loginBtn">👤 Войти</button>
+        <button class="btn-primary" id="cartBtn">🛒 Корзина (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Добро пожаловать в <span>PhoneFlow</span></h1>
+      <p>Выбирайте лучшие смартфоны и аксессуары с комфортом</p>
+      <button class="btn-primary hero-btn" onclick="scrollToPhones()">Перейти к покупкам</button>
+    </div>
+  </section>
+
+  <!-- PHONES -->
+  <section id="phones" class="section">
+    <div class="container">
+      <h2> Телефоны</h2>
+
+      <!-- iPhone -->
+      <div class="subcategory">
+        <h3> Айфоны</h3>
+        <div class="grid">
+          <article class="card">
+            <img src="iphone1.jpg" alt="iPhone 13">
+            <h4>iPhone 13</h4>
+            <p>Надёжная классика от Apple.</p>
+            <button class="btn-primary buy-btn">Купить</button>
+          </article>
+          <article class="card">
+            <img src="iphone2.jpg" alt="iPhone 14 Pro">
+            <h4>iPhone 14 Pro</h4>
+            <p>Флагман с мощным чипом и стильным дизайном.</p>
+            <button class="btn-primary buy-btn">Купить</button>
+          </article>
+        </div>
+      </div>
+
+      <!-- Samsung -->
+      <div class="subcategory">
+        <h3> Samsung</h3>
+        <div class="grid">
+          <article class="card">
+            <img src="samsung1.jpg" alt="Samsung S21">
+            <h4>Samsung S21</h4>
+            <p>Мощный флагман с превосходным экраном.</p>
+            <button class="btn-primary buy-btn">Купить</button>
+          </article>
+          <article class="card">
+            <img src="samsung2.jpg" alt="Samsung Z Flip">
+            <h4>Samsung Z Flip</h4>
+            <p>Следующее поколение Galaxy.</p>
+            <button class="btn-primary buy-btn">Купить</button>
+          </article>
+        </div>
+      </div>
+
+      <!-- Pixel -->
+      <div class="subcategory">
+        <h3> Pixel</h3>
+        <div class="grid">
+          <article class="card">
+            <img src="pixel1.jpeg" alt="Pixel 6">
+            <h4>Pixel 6</h4>
+            <p>Лучшие фото, чистый Android.</p>
+            <button class="btn-primary buy-btn">Купить</button>
+          </article>
+          <article class="card">
+            <img src="pixel4.png" alt="Pixel 7 Pro">
+            <h4>Pixel 7 Pro</h4>
+            <p>Совершенство в каждой детали.</p>
+            <button class="btn-primary buy-btn">Купить</button>
+          </article>
+        </div>
+      </div>
+
+      <!-- Кнопка перехода в самый низ -->
+      <div class="center-btn">
+        <button class="btn-primary next-btn" onclick="scrollToAccessories()">Перейти к комплектующим ↓</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ACCESSORIES -->
+  <section id="accessories" class="section alt">
+    <div class="container">
+      <h2> Комплектующие</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="cheh.jpg" alt="Чехлы">
+          <h4>Чехлы</h4>
+          <p>Стильная защита для вашего телефона.</p>
+          <button class="btn-primary">Смотреть</button>
+        </article>
+        <article class="card">
+          <img src="zar.webp" alt="Зарядки">
+          <h4>Зарядки</h4>
+          <p>Быстрая и безопасная зарядка.</p>
+          <button class="btn-primary">Смотреть</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contacts" class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Контакты</h4>
+        <p>Телефон: +7 (999) 000-00-00<br>email@phoneflow.ru</p>
+      </div>
+      <div>
+        <h4>Доставка</h4>
+        <p>Доставка по всему Казахстану и СНГ.</p>
+      </div>
+      <div>
+        <h4>Соглашение</h4>
+        <p>Пользовательское соглашение и политика конфиденциальности.</p>
+      </div>
+      <div>
+        <h4>Помощь</h4>
+        <p>FAQ, возвраты, поддержка.</p>
+      </div>
+    </div>
+    <div class="copyright">© 2025 PhoneFlow</div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО ВХОДА -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close" id="closeLogin">&times;</span>
+      <h3>Войти в аккаунт</h3>
+      <input type="email" placeholder="Электронная почта" id="email">
+      <input type="password" placeholder="Пароль" id="password">
+      <button class="btn-primary" id="submitLogin">Войти</button>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <span class="close" id="closeCart">&times;</span>
+      <h3>🛒 Ваша корзина</h3>
+      <ul id="cartItems"></ul>
+      <button class="btn-primary" id="clearCart">Очистить корзину</button>
+    </div>
+  </div>
+
+  <!-- УВЕДОМЛЕНИЕ -->
+  <div id="notification">✅ Товар добавлен в корзину</div>
+
+  <script>
+    // Прокрутка
+    function scrollToPhones() {
+      document.querySelector('#phones').scrollIntoView({ behavior: 'smooth' });
+    }
+    function scrollToAccessories() {
+      document.querySelector('#accessories').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ===== Вход =====
+    const loginBtn = document.getElementById('loginBtn');
+    const loginModal = document.getElementById('loginModal');
+    const closeLogin = document.getElementById('closeLogin');
+    loginBtn.onclick = () => loginModal.style.display = 'flex';
+    closeLogin.onclick = () => loginModal.style.display = 'none';
+    window.onclick = (e) => { if (e.target === loginModal) loginModal.style.display = 'none'; }
+
+    document.getElementById('submitLogin').onclick = () => {
+      const email = document.getElementById('email').value;
+      const pass = document.getElementById('password').value;
+      if (email && pass) {
+        alert('Добро пожаловать, ' + email + '!');
+        loginModal.style.display = 'none';
+      } else {
+        alert('Введите почту и пароль');
+      }
+    };
+
+    // ===== Корзина =====
+    let cart = [];
+    const cartBtn = document.getElementById('cartBtn');
+    const cartModal = document.getElementById('cartModal');
+    const closeCart = document.getElementById('closeCart');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const clearCart = document.getElementById('clearCart');
+
+    cartBtn.onclick = () => cartModal.style.display = 'flex';
+    closeCart.onclick = () => cartModal.style.display = 'none';
+    clearCart.onclick = () => { cart = []; updateCart(); };
+
+    function updateCart() {
+      cartItems.innerHTML = cart.map(item => `<li>${item}</li>`).join('');
+      cartCount.textContent = cart.length;
+    }
+
+    // ===== Покупка =====
+    const buyButtons = document.querySelectorAll('.buy-btn');
+    const notification = document.getElementById('notification');
+    buyButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const product = btn.parentElement.querySelector('h4').textContent;
+        cart.push(product);
+        updateCart();
+        showNotification();
+      });
+    });
+
+    function showNotification() {
+      notification.style.opacity = '1';
+      setTimeout(() => notification.style.opacity = '0', 1500);
+    }
+  </script>
+</body>
+</html>
